@@ -1,0 +1,20 @@
+name: V7 signed contraction pilot
+on:
+  push:
+    branches: [research/v7-signed-contractions]
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          set -o pipefail
+          python v7/benchmark.py | tee v7/results.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-results
+          path: v7/results.txt
