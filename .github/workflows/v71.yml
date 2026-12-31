@@ -1,0 +1,20 @@
+name: V7.1 optimized benchmark
+on:
+  push:
+    branches: [research/v7-signed-contractions]
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          set -o pipefail
+          python v7/optimized.py | tee v7/optimized-results.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v71-results
+          path: v7/optimized-results.txt
